@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<phpunit xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:noNamespaceSchemaLocation="vendor/phpunit/phpunit/phpunit.xsd"
+         bootstrap="vendor/autoload.php"
+         colors="true"
+         stopOnFailure="false">
+    <testsuites>
+        <testsuite name="Unit">
+            <directory>tests/Unit</directory>
+        </testsuite>
+        <testsuite name="Integration">
+            <directory>tests/Integration</directory>
+        </testsuite>
+    </testsuites>
+
+    <coverage>
+        <include>
+            <directory>app/Services/Payment</directory>
+            <directory>app/Http/Controllers</directory>
+            <directory>app/Http/Requests</directory>
+        </include>
+    </coverage>
+
+    <php>
+        <env name="APP_ENV" value="testing"/>
+        <env name="APP_KEY" value="base64:testkey12345678901234567890123456789012="/>
+        <env name="DB_CONNECTION" value="sqlite"/>
+        <env name="DB_DATABASE" value=":memory:"/>
+        <env name="CACHE_STORE" value="array"/>
+        <env name="QUEUE_CONNECTION" value="sync"/>
+        <env name="YUKK_ENVIRONMENT" value="sandbox"/>
+        <env name="YUKK_CLIENT_ID" value="test-client-id"/>
+        <env name="YUKK_CLIENT_SECRET" value="test-secret"/>
+        <env name="YUKK_MID" value="PG Sandbox Test"/>
+        <env name="APP_URL" value="http://localhost"/>
+    </php>
+</phpunit>
